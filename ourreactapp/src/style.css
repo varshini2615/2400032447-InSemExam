@@ -1,0 +1,12 @@
+#itemList{
+    list-style-type: none;
+    padding: 0;
+    margin-top: 20px;
+}
+#itemList li{
+    display: inline;
+    padding: 10px;
+    border: 1px solid #ccc ;
+    background: linear-gradient(totop, #f0f0f0, #eb2a2e);
+    border-radius: 10px;
+}

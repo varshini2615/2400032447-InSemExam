@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Collaboration Platform - Dashboard</title>
+    
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-color: #f4f7f9;
+            --card-background: #ffffff;
+            --success-color: #28a745;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--background-color);
+            color: #333;
+        }
+
+        .main-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-header h1 {
+            font-size: 1.5em;
+            margin: 0;
+        }
+
+        .user-nav a, .user-nav button {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 8px 12px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background: none;
+            cursor: pointer;
+        }
+        .user-nav a:hover, .user-nav button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 20px auto;
+        }
+
+        .sidebar {
+            width: 250px;
+            padding: 20px;
+            background-color: var(--card-background);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            margin-right: 20px;
+            border-radius: 8px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li a {
+            display: block;
+            padding: 10px;
+            margin-bottom: 5px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 4px;
+        }
+
+        .sidebar li a.active, .sidebar li a:hover {
+            background-color: #e6f0ff;
+            color: var(--primary-color);
+        }
+
+        .primary-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            width: 100%;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .primary-btn:hover {
+            background-color: #1e7e34;
+        }
+
+        .dashboard-content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .section-card {
+            background-color: var(--card-background);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .project-card {
+            border: 1px solid #ddd;
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .milestone-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .milestone-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .milestone-item label {
+            flex-grow: 1;
+            margin-left: 10px;
+        }
+
+        .milestone-item.due-today {
+            font-weight: bold;
+            color: #dc3545; /* Red */
+        }
+
+        .milestone-item.completed label {
+            text-decoration: line-through;
+            color: var(--secondary-color);
+        }
+        
+        .upload-form {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px dashed #ccc;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>Academic Research Collab </h1>
+        </div>
+        <nav class="user-nav">
+            <a href="#">Welcome, Dr. [Researcher Name]</a>
+            <a href="#notifications">Notifications (<span id="notif-count">3</span>)</a>
+            <button id="logout-btn">Logout</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="#dashboard" class="active">Dashboard</a></li>
+                <li><a href="#my-projects">My Active Projects</a></li>
+                <li><a href="#documents">Document Vault</a></li>
+                <li><a href="#communication">Messages & Chat</a></li>
+                <li><a href="#profile">Profile & Settings</a></li>
+                <li><a href="#admin-panel" id="admin-link" style="display: none;">Admin Management</a></li>
+            </ul>
+            <button id="create-project-btn" class="primary-btn">➕ Start New Project</button>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <section class="section-card project-summary">
+                <h2>Project Collaboration Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="active-projects-count">5</span>
+                        <p class="stat-label">Active Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="unread-messages-count">12</span>
+                        <p class="stat-label">Unread Messages</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <p class="stat-label">Milestones Due This Week</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card quick-access">
+                <h2>Recent & Priority Projects</h2>
+                <div class="project-list" id="project-list-container">
+                    </div>
+            </section>
+            
+            <section class="section-card document-sharing">
+                <h2>Document Sharing: Upload & Version Control</h2>
+                <form id="document-upload-form" class="upload-form">
+                    <label for="file-upload">Select File to Share:</label>
+                    <input type="file" id="file-upload" required>
+                    <label for="project-select">Target Project:</label>
+                    <select id="project-select" required>
+                        <option value="">-- Select Project --</option>
+                        <option value="alpha">Project Alpha</option>
+                        <option value="beta">Project Beta</option>
+                    </select>
+                    <button type="submit" class="primary-btn" style="width: auto;">Upload</button>
+                </form>
+                <p style="margin-top:10px; font-size:0.9em; color:#888;">In a full system, this would manage versions and file permissions via a server API.</p>
+            </section>
+
+
+            <section class="section-card milestones">
+                <h2>Milestones & Tasks</h2>
+                <ul class="milestone-list">
+                    <li class="milestone-item due-today">
+                        <input type="checkbox" id="task1" onclick="toggleTask(this)">
+                        <label for="task1">Finalize Literature Review (Project Alpha)</label>
+                        <span class="due-date">Due: Today</span>
+                    </li>
+                    <li class="milestone-item due-soon">
+                        <input type="checkbox" id="task2" onclick="toggleTask(this)">
+                        <label for="task2">Run Simulation Model (Project Beta)</label>
+                        <span class="due-date">Due: Fri, Oct 11</span>
+                    </li>
+                    <li class="milestone-item completed">
+                        <input type="checkbox" id="task3" checked onclick="toggleTask(this)">
+                        <label for="task3">Initial Draft of Proposal (Project Gamma)</label>
+                        <span class="due-date">Completed</span>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Data structure simulating projects loaded from a backend API
+        const projectsData = [
+            { id: 'alpha', title: 'Project Alpha: AI in Drug Discovery', role: 'Lead Researcher', progress: 75, status: 'Active' },
+            { id: 'beta', title: 'Project Beta: Climate Model Analysis', role: 'Collaborator', progress: 30, status: 'Active' },
+            { id: 'gamma', title: 'Project Gamma: Quantum Computing Theory', role: 'Team Member', progress: 100, status: 'Completed' },
+        ];
+
+        // --- Core Functions ---
+
+        // 1. Render Projects to the Dashboard
+        function renderProjects() {
+            const container = document.getElementById('project-list-container');
+            container.innerHTML = ''; // Clear previous content
+
+            projectsData.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'project-card';
+                
+                // Set border color based on status (simple logic for presentation)
+                if (project.status === 'Completed') {
+                    card.style.borderLeftColor = '#28a745'; // Success color
+                }
+
+                card.innerHTML = `
+                    <h3>${project.title}</h3>
+                    <p class="role">Role: ${project.role}</p>
+                    <progress value="${project.progress}" max="100"></progress>
+                    <span class="progress-label">${project.progress}% Complete</span>
+                    <p style="margin-top: 5px; font-size: 0.85em; color: ${project.status === 'Completed' ? '#28a745' : '#007bff'};">Status: ${project.status}</p>
+                    <button onclick="alert('Viewing details for ${project.title}')" style="margin-top: 10px; padding: 5px 10px; background-color: ${project.status === 'Completed' ? '#6c757d' : '#007bff'}; color: white; border: none; border-radius: 4px; cursor: pointer;">View Details</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 2. Toggle Milestone Completion Status
+        function toggleTask(checkbox) {
+            const listItem = checkbox.closest('.milestone-item');
+            if (checkbox.checked) {
+                listItem.classList.add('completed');
+                listItem.classList.remove('due-today', 'due-soon');
+            } else {
+                listItem.classList.remove('completed');
+                // Re-add class based on original state (simple implementation)
+                if (listItem.querySelector('.due-date').textContent.includes('Today')) {
+                    listItem.classList.add('due-today');
+                } else if (listItem.querySelector('.due-date').textContent.includes('Fri')) {
+                    listItem.classList.add('due-soon');
+                }
+            }
+        }
+        
+        // 3. Handle Form Submission (Simulated)
+        function handleUpload(event) {
+            event.preventDefault();
+            const fileInput = document.getElementById('file-upload');
+            const projectSelect = document.getElementById('project-select');
+            
+            if (fileInput.files.length > 0 && projectSelect.value) {
+                const fileName = fileInput.files[0].name;
+                const projectName = projectSelect.options[projectSelect.selectedIndex].text;
+                
+                // In a real application, an AJAX request (fetch) would be sent to the server here.
+                alert(✅ Success: File '${fileName}' uploaded to ${projectName} for processing! (Backend simulation));
+                
+                // Clear the form
+                document.getElementById('document-upload-form').reset();
+            }
+        }
+
+        // --- Event Listeners and Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            
+            // Event listener for the document upload form
+            document.getElementById('document-upload-form').addEventListener('submit', handleUpload);
+            
+            // Simple alert for Logout and Create Project buttons
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                alert('Logging out...');
+                // Redirect logic here
+            });
+            document.getElementById('create-project-btn').addEventListener('click', () => {
+                alert('Navigating to New Project creation form.');
+                // Redirect logic here
+            });
+            
+            // Expose the toggleTask function globally for HTML onclick
+            window.toggleTask = toggleTask;
+        });
+
+        // Simple Admin Role Switcher (for demonstration)
+        // Set this flag to true to see the Admin link
+        const IS_ADMIN = false; 
+        if (IS_ADMIN) {
+             document.getElementById('admin-link').style.display = 'block';
+        }
+
+    </script>
+</body>
+</html>

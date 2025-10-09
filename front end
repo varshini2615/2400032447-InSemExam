@@ -1,0 +1,18 @@
+<html>
+    <head>
+        <title>RUNKANA SAI VARSHINI</title>
+    </head>
+    <body>
+        <h1 style="text-align: center;">Profile</h1>
+        <hr style="height: 2px; background-color: black;"></hr>
+        <h3>Educational Qualifications</h3>
+        
+        
+        <table>
+            <tr>
+                <td>Bachelor of technology in Computer Science</td>
+            </tr>
+        </table>
+        
+    </body>
+</html>

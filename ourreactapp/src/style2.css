@@ -1,0 +1,24 @@
+#itemList {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#itemList li {
+    display: inline-block;
+    padding: 10px 15px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    background: linear-gradient(to top, #f0f0f0, #eb2a2e);
+    border-radius: 10px;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+#itemList li:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to top, #eb2a2e, #f0f0f0);
+}

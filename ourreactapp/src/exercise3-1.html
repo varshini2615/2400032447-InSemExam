@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery with Hover Overlay</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 18px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Image Gallery</h1>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="C:\Users\Sai Varshini\Downloads\th.jpeg" alt="Nature">
+      <div class="overlay">Beautiful Nature</div>
+    </div>
+    <div class="gallery-item">
+      <img src="C:\Users\Sai Varshini\Downloads\city.webp" alt="City">
+      <div class="overlay">Urban Landscape</div>
+    </div>
+    <div class="gallery-item">
+      <img src="C:\Users\Sai Varshini\Downloads\beach.webp" alt="Ocean">
+      <div class="overlay">Ocean View</div>
+    </div>
+    <div class="gallery-item">
+      <img src="C:\Users\Sai Varshini\Downloads\mountain.webp" alt="Mountains">
+      <div class="overlay">Majestic Mountains</div>
+    </div>
+  </div>
+</body>
+</html>

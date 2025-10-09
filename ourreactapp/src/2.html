@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>Date and Time</title>
+    </head>
+    <h1>Date and Time demo</h1>
+    <button id="datebtn" onclick="showdate()">Show Date</button><br><br>
+    <button id="timebtn" onclick="showtime()">Show Time</button><br><br>
+    <p id = "date"></p>
+    <p id = "time"></p>
+    <script>
+        function showdate(){
+            letnowdate =new Date();
+            document.getElementbyId("date").innerHTML = "Current Date: " + nowdate.toLocaleDateString();
+        }
+
+        function showtime(){
+            letnowtime =new Time();
+            document.getElementbyId("time").innerHTML = "Current Time: " + nowtime.toLocaleTimeString();
+        }
+        setIntervel(showtime, 1000);
+    </script>
+</html>
