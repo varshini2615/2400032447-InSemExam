@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Programs Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Java Programs Portfolio</h1>
+        <p>A collection of basic Java programs demonstrating fundamental concepts.</p>
+    </header>
+
+    <main>
+        <section id="math-calculator">
+            <h2>Math Calculator</h2>
+            <p>This program takes two numbers as input and performs basic arithmetic operations: addition, subtraction, multiplication, division, and modulus.</p>
+            <pre><code>import java.util.Scanner;
+public class MathCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter first number: ");
+        double num1 = scanner.nextDouble();
+        System.out.print("Enter second number: ");
+        double num2 = scanner.nextDouble();
+        double sum = num1 + num2;
+        double difference = num1 - num2;
+        double product = num1 * num2;
+        double quotient = num1 / num2;
+        double remainder = num1 % num2;
+        System.out.println("\nResults: ");
+        System.out.println("Addition: " + sum);
+        System.out.println("Subtraction: " + difference);
+        System.out.println("Multiplication: " + product);
+        System.out.println("Division: " + quotient);
+        System.out.println("Remainder: " + remainder);
+        scanner.close();
+    }
+}</code></pre>
+        </section>
+
+        <section id="operator-demo">
+            <h2>Operator Demo</h2>
+            <p>This program demonstrates various operators in Java including arithmetic, relational, logical, assignment, unary, ternary, and instanceof operators.</p>
+            <pre><code>public class OperatorDemo {
+    public static void main(String[] args) {
+        int a = 10, b = 5;
+
+        System.out.println("Arithmetic Operators:");
+        System.out.println("a + b = " + (a + b));
+        System.out.println("a - b = " + (a - b));
+        System.out.println("a * b = " + (a * b));
+        System.out.println("a / b = " + (a / b));
+        System.out.println("a % b = " + (a % b));
+
+        System.out.println("\nRelational Operators:");
+        System.out.println("a == b : " + (a == b));
+        System.out.println("a != b : " + (a != b));
+        System.out.println("a > b  : " + (a > b));
+        System.out.println("a < b  : " + (a < b));
+        System.out.println("a >= b : " + (a >= b));
+        System.out.println("a <= b : " + (a <= b));
+
+        System.out.println("\nLogical Operators:");
+        boolean x = true, y = false;
+        System.out.println("x && y : " + (x && y));
+        System.out.println("x || y : " + (x || y));
+        System.out.println("!x     : " + (!x));
+
+        System.out.println("\nAssignment Operators:");
+        int c = 10;
+        c += 5;
+        System.out.println("c = 5 + 5: " + c);
+
+        System.out.println("\nUnary Operators:");
+        int d = 7;
+        System.out.println("d = " + d);
+        System.out.println("++d = " + (++d));
+        System.out.println("d++ = " + (d++));
+        System.out.println("After d++: " + d);
+
+        System.out.println("\nTernary Operator:");
+        int max = (a > b) ? a : b;
+        System.out.println("Maximum of a and b is: " + max);
+
+        System.out.println("\ninstanceof Operator:");
+        String name = "Java";
+        System.out.println("Is 'name' a String? " + (name instanceof String));
+    }
+}</code></pre>
+        </section>
+
+        <section id="sample">
+            <h2>Sample (Hello World)</h2>
+            <p>A basic Java program that prints "Welcome to Java" to the console.</p>
+            <pre><code>class Sample {
+    public static void main(String[] args) {
+        System.out.println("Welcome to Java");
+    }
+}</code></pre>
+        </section>
+
+        <section id="datatype">
+            <h2>Data Type Conversions</h2>
+            <p>This program demonstrates type casting and conversions in Java, including implicit and explicit conversions between primitive data types.</p>
+            <pre><code>public class datatype {
+    public static void main(String args[]) {
+        int a = 5;
+        double d = a;
+        System.out.println(d);
+
+        double c = 5.83;
+        int b = (int)c;
+        System.out.println(b);
+
+        byte x = 10;
+        byte y = 20;
+        int result = x + y;
+        System.out.println(result);
+
+        char ch = 'D';
+        int code = ch;
+        System.out.println(code);
+
+        int co = 118;
+        char cha = (char)co;
+        System.out.println(cha);
+    }
+}</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Java Programs Portfolio</p>
+    </footer>
+</body>
+</html>

@@ -1,5 +1,24 @@
 {
   "dependencies": {
     "react-router-dom": "^7.7.1"
-  }
+  },
+  "name": "java-programs",
+  "version": "1.0.0",
+  "main": "exp.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/varshini2615/project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/varshini2615/project/issues"
+  },
+  "homepage": "https://github.com/varshini2615/project#readme",
+  "description": ""
 }
